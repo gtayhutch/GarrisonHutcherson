@@ -1,59 +1,59 @@
 /*
- * Design tokens. "Aurora" palette (owner's choice): Mint #bae5c0, Mauve
- * #e3c7e0, Green #86ae94, Dark Blue #272f40. Mint is the accent (11:1 on the
- * page background; buttons use dark text on mint), mauve marks eyebrows and
- * glows, green is secondary text. Components use these variables only; no
- * raw colors elsewhere (except the hero illustration and the printed résumé).
+ * Warm neutral surfaces with bronze accents in dark mode and oxblood accents
+ * on ivory in light mode. Shared roles keep illustrations and glass aligned.
  */
 :root {
   color-scheme: dark;
 
-  /* Palette */
-  --palette-mint: #bae5c0;
-  --palette-mauve: #e3c7e0;
-  --palette-green: #86ae94;
-  --palette-dark-blue: #272f40;
+  --color-bg: #1c1b1a;
+  --color-bg-raised: #242220;
+  --color-surface: #302c29;
+  --color-surface-hover: #3a332e;
+  --color-border: rgb(224 201 174 / 19%);
+  --color-border-strong: rgb(224 201 174 / 38%);
+  --color-header: rgb(28 27 26 / 95%);
+  --color-scrim: 28 27 26;
+  --color-glow: 202 145 93;
+  --color-glow-alt: 158 103 76;
 
-  /* Surfaces */
-  --color-bg: #1b2130;
-  --color-bg-raised: #212838;
-  --color-surface: var(--palette-dark-blue);
-  --color-surface-hover: #2e374b;
-  --color-border: rgb(186 229 192 / 13%);
-  --color-border-strong: rgb(186 229 192 / 24%);
-  --color-header: rgb(27 33 48 / 90%);
-  --color-scrim: 27 33 48;
-  --color-glow: 186 229 192;
-  --color-glow-alt: 227 199 224;
-
-  /* Glass surfaces */
-  --glass-tint: rgb(39 47 64 / 38%);
-  --glass-tint-hover: rgb(46 55 75 / 48%);
+  /* Translucent surfaces */
+  --glass-tint: rgb(48 44 41 / 42%);
+  --glass-tint-hover: rgb(64 53 45 / 57%);
   --glass-surface:
-    linear-gradient(148deg, rgb(220 240 255 / 9%), transparent 62%) padding-box,
+    linear-gradient(148deg, rgb(251 232 205 / 7%), transparent 62%) padding-box,
     var(--glass-tint);
-  --glass-filter: blur(7px) saturate(135%);
+  --glass-filter: blur(7px) saturate(110%);
   --glass-shadow:
-    inset 0 1px 0 rgb(238 244 240 / 16%), inset 0 -1px 0 rgb(186 229 192 / 8%),
-    0 10px 28px rgb(0 0 0 / 24%);
+    inset 0 1px 0 rgb(245 230 210 / 15%), inset 0 -1px 0 rgb(224 173 118 / 7%),
+    0 10px 28px rgb(0 0 0 / 22%);
 
-  /* Text */
-  --color-text: #eef4f0;
-  --color-text-muted: #c4d0ca;
-  --color-text-subtle: var(--palette-green);
-  --color-eyebrow: var(--palette-mauve);
+  /* Text and actions */
+  --color-text: #f3ece1;
+  --color-text-muted: #c6b8a6;
+  --color-text-subtle: #b8a695;
+  --color-eyebrow: #d2b38d;
+  --color-accent: #e0ad76;
+  --color-accent-strong: #f1c99c;
+  --color-accent-soft: rgb(224 173 118 / 12%);
+  --color-accent-border: rgb(224 173 118 / 55%);
+  --color-on-accent: #251b14;
+  --color-tile: #44372e;
+  --color-tile-end: #302c29;
+  --color-tile-icon: var(--color-accent);
+  --color-logo-tile: #302c29;
 
-  /* Accent */
-  --color-accent: var(--palette-mint);
-  --color-accent-strong: #d4f2d8;
-  --color-accent-soft: rgb(186 229 192 / 14%);
-  --color-accent-border: rgb(186 229 192 / 42%);
-  --color-on-accent: #1b2130;
-
-  /* Icon tiles */
-  --color-tile: #34405a;
-  --color-tile-end: var(--palette-dark-blue);
-  --color-tile-icon: var(--palette-mint);
+  /* Illustration colors */
+  --sky-top: #191715;
+  --sky-mid: #29221d;
+  --nebula-primary: #9c6440;
+  --nebula-secondary: #73675b;
+  --nebula-tertiary: #7f4b36;
+  --planet-light: #8e7962;
+  --planet-mid: #594735;
+  --planet-edge: #2b241e;
+  --ring-back: #bd9871;
+  --ring-front: #b6a38e;
+  --star-color: #e9d6bb;
 
   /* Typography */
   --font-sans:
@@ -99,37 +99,48 @@
 :root[data-theme='light'] {
   color-scheme: light;
 
-  --color-bg: #f5f7fa;
-  --color-bg-raised: #edf2f6;
-  --color-surface: #e7edf1;
-  --color-surface-hover: #dce8eb;
-  --color-border: rgb(35 63 78 / 20%);
-  --color-border-strong: rgb(35 63 78 / 38%);
-  --color-header: rgb(248 250 253 / 93%);
-  --color-scrim: 245 247 250;
-  --color-glow: 56 121 105;
-  --color-glow-alt: 121 89 156;
-  --color-text: #172a3b;
-  --color-text-muted: #34485a;
-  --color-text-subtle: #3d5a5c;
-  --color-eyebrow: #5d4878;
-  --color-accent: #155e50;
-  --color-accent-strong: #10483e;
-  --color-accent-soft: rgb(21 94 80 / 11%);
-  --color-accent-border: rgb(21 94 80 / 55%);
-  --color-on-accent: #fff;
-  --color-tile: #cfe9e1;
-  --color-tile-end: #e6edf6;
+  --color-bg: #f5f1e9;
+  --color-bg-raised: #ece5da;
+  --color-surface: #e8dfd2;
+  --color-surface-hover: #e2d7c8;
+  --color-border: rgb(79 55 42 / 22%);
+  --color-border-strong: rgb(79 55 42 / 42%);
+  --color-header: rgb(245 241 233 / 96%);
+  --color-scrim: 245 241 233;
+  --color-glow: 155 103 57;
+  --color-glow-alt: 130 68 55;
+  --color-text: #242221;
+  --color-text-muted: #51483f;
+  --color-text-subtle: #655647;
+  --color-eyebrow: #75443b;
+  --color-accent: #853b36;
+  --color-accent-strong: #632d2a;
+  --color-accent-soft: rgb(133 59 54 / 9%);
+  --color-accent-border: rgb(133 59 54 / 54%);
+  --color-on-accent: #fff9ef;
+  --color-tile: #e7d7c3;
+  --color-tile-end: #efe5d7;
   --color-tile-icon: var(--color-accent);
-  --glass-tint: rgb(255 255 255 / 28%);
-  --glass-tint-hover: rgb(255 255 255 / 44%);
-  --glass-menu-tint: rgb(247 250 253 / 76%);
+  --glass-tint: rgb(255 251 242 / 35%);
+  --glass-tint-hover: rgb(255 251 242 / 52%);
+  --glass-menu-tint: rgb(245 241 233 / 88%);
   --glass-surface:
-    linear-gradient(147deg, rgb(255 255 255 / 64%), transparent 48%) padding-box,
+    linear-gradient(147deg, rgb(255 253 246 / 68%), transparent 48%) padding-box,
     var(--glass-tint);
-  --glass-filter: blur(10px) saturate(145%);
+  --glass-filter: blur(10px) saturate(110%);
   --glass-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 94%), inset 0 -1px 0 rgb(86 122 141 / 12%),
-    0 12px 32px rgb(43 68 105 / 11%);
+    inset 0 1px 0 rgb(255 253 246 / 94%), inset 0 -1px 0 rgb(112 83 54 / 12%),
+    0 12px 32px rgb(73 49 31 / 9%);
   --leading-normal: 1.68;
+  --sky-top: #e9e0d2;
+  --sky-mid: #ece3d5;
+  --nebula-primary: #bc9164;
+  --nebula-secondary: #a89f8c;
+  --nebula-tertiary: #ac7561;
+  --planet-light: #fff6e6;
+  --planet-mid: #d6bb97;
+  --planet-edge: #ad8c6b;
+  --ring-back: #957351;
+  --ring-front: #9c7563;
+  --star-color: #8a7158;
 }

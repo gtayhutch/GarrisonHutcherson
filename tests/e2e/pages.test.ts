@@ -70,11 +70,11 @@ test('light mode stays selected across pages and can return to dark mode', async
   await expect(page.locator('html')).toHaveCSS('color-scheme', 'light');
   await expect(page.locator('.contact-band')).toHaveCSS(
     'background-image',
-    /linear-gradient\(rgb\(231, 237, 241\), rgb\(245, 247, 250\)\)/,
+    /linear-gradient\(rgb\(232, 223, 210\), rgb\(245, 241, 233\)\)/,
   );
   await expect(
     page.getByRole('banner').getByRole('link', {name: 'View Résumé'}),
-  ).toHaveCSS('color', 'rgb(23, 42, 59)');
+  ).toHaveCSS('color', 'rgb(36, 34, 33)');
 
   await page.setViewportSize({width: 390, height: 844});
   await page.goto('/contact/');
@@ -82,13 +82,13 @@ test('light mode stays selected across pages and can return to dark mode', async
   const booking = page.getByRole('link', {name: /Schedule a meeting/});
   await expect(booking).toHaveCSS(
     'background-color',
-    'rgba(255, 255, 255, 0.28)',
+    'rgba(255, 251, 242, 0.35)',
   );
   await expect(booking).toHaveCSS('backdrop-filter', /blur\(10px\)/);
   const menuToggle = page.locator('details summary');
   await menuToggle.click();
   const menu = page.getByRole('navigation', {name: 'Main (mobile)'});
-  await expect(menu).toHaveCSS('background-color', 'rgba(247, 250, 253, 0.76)');
+  await expect(menu).toHaveCSS('background-color', 'rgba(245, 241, 233, 0.88)');
   expect((await new AxeBuilder({page}).analyze()).violations).toEqual([]);
   await menuToggle.click();
   await toggle.click();
