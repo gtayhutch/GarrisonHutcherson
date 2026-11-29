@@ -125,13 +125,14 @@ function isCurrent(href: string): boolean {
     display: block;
     width: auto;
     height: 2.25rem;
+    filter: grayscale(1);
   }
 
   :global([data-theme='light']) .brand picture {
     display: block;
     padding-inline: var(--space-1);
     border-radius: var(--radius-sm);
-    background: var(--palette-dark-blue);
+    background: var(--color-logo-tile);
   }
 
   .divider {

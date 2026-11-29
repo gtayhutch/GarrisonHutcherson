@@ -31,17 +31,17 @@ body {
   background:
     radial-gradient(
       ellipse 55rem 40rem at 1% 43rem,
-      rgb(133 209 184 / 35%),
+      rgb(var(--color-glow) / 10%),
       transparent 72%
     ),
     radial-gradient(
       ellipse 49rem 37rem at 100% 29rem,
-      rgb(177 161 222 / 34%),
+      rgb(var(--color-glow-alt) / 7%),
       transparent 76%
     ),
     radial-gradient(
       ellipse 55rem 49rem at 61% 83rem,
-      rgb(146 184 224 / 23%),
+      rgb(var(--color-glow) / 6%),
       transparent 72%
     ),
     var(--color-bg);

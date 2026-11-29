@@ -193,7 +193,7 @@ test.describe('on a phone', () => {
 
     await expect(menu).toBeVisible();
     await expect(menu).toHaveCSS('backdrop-filter', /blur/);
-    await expect(menu).toHaveCSS('background-color', 'rgba(39, 47, 64, 0.38)');
+    await expect(menu).toHaveCSS('background-color', 'rgba(48, 44, 41, 0.42)');
     await expect(menu.getByRole('link')).toHaveCount(7);
     await expect(
       menu.getByRole('link', {name: 'Support Cases'}),
